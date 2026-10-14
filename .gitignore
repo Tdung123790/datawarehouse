@@ -1,0 +1,76 @@
+# 
+# 1. BẢO MẬT & BIẾN MÔI TRƯỜNG 
+# 
+.env
+.env.*
+*.env
+!*.env.example
+
+# 
+# 2. DỮ LIỆU CỤC BỘ (ZERO-COPY / RAW / INTERMEDIATE DATA)
+# Bỏ qua toàn bộ dữ liệu Parquet, JSON dung lượng lớn và file hash
+
+data/raw/manifest.json
+
+# Ngoại lệ: Giữ lại file .gitkeep để GitHub duy trì cấu trúc thư mục rỗng
+!data/**/.gitkeep
+
+# 
+# 3. DAGSTER ARTIFACTS & STORAGE CỦA LOCAL ENGINE
+# 
+.dagster/
+dagster_home/
+.tmp_dagster_home_*
+storage/
+history/
+
+# 
+# 4. CƠ SỞ DỮ LIỆU CỤC BỘ DUCKDB / SQLITE
+# 
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite3
+
+# 
+# 5. DBT (DATA BUILD TOOL - NẾU CÓ DÙNG CHUNG REPO)
+# 
+dbt_packages/
+target/
+dbt_modules/
+logs/
+
+# 
+# 6. PYTHON ARTIFACTS & MÔI TRƯỜNG ẢO
+# 
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# 
+# 7. OS & IDE SETTINGS
+# 
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+data/raw/manifest.json
+test_motherduck.py
+.env
+.env
