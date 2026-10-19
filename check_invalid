@@ -1,0 +1,15 @@
+import duckdb
+
+con = duckdb.connect("warehouse/nyc_taxi.duckdb")
+
+con.execute("""
+COPY (
+    SELECT *
+    FROM silver.stg_yellow_trips
+    WHERE dropoff_datetime < pickup_datetime
+)
+TO 'invalid_trip_time.csv'
+WITH (HEADER TRUE)
+""")
+
+print("Done")
