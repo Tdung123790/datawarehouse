@@ -2,32 +2,53 @@
 
 SELECT
 
-    CAST(pickup_datetime AS DATE) AS date_key,
+    d.date_sk,
 
-    EXTRACT(HOUR FROM pickup_datetime) AS hour_key,
+    t.time_sk,
 
-    pu_location_id,
-    do_location_id,
+    puz.zone_sk AS pickup_zone_sk,
 
-    payment_type,
+    doz.zone_sk AS dropoff_zone_sk,
 
-    vendor_id,
+    p.payment_sk,
 
-    passenger_count,
-    trip_distance,
+    trip.vendor_id,
 
-    fare_amount,
-    tip_amount,
-    tolls_amount,
-    total_amount,
+    trip.passenger_count,
+    trip.trip_distance,
 
-    congestion_surcharge,
-    cbd_congestion_fee,
+    trip.fare_amount,
+    trip.tip_amount,
+    trip.tolls_amount,
+    trip.total_amount,
 
-    fare_validity_flag,
-    is_valid_for_demand_analysis,
-    is_valid_for_revenue_analysis
+    trip.congestion_surcharge,
+    trip.cbd_congestion_fee,
 
-FROM {{ ref('stg_yellow_trips') }}
+    trip.fare_validity_flag,
+    trip.is_valid_for_demand_analysis,
+    trip.is_valid_for_revenue_analysis
 
-WHERE is_valid_trip_time = TRUE
+FROM {{ ref('stg_yellow_trips') }} trip
+
+LEFT JOIN {{ ref('dim_date') }} d
+    ON CAST(trip.pickup_datetime AS DATE)
+       = d.date_key
+
+LEFT JOIN {{ ref('dim_time') }} t
+    ON EXTRACT(HOUR FROM trip.pickup_datetime)
+       = t.time_sk
+
+LEFT JOIN {{ ref('dim_zone') }} puz
+    ON trip.pu_location_id
+       = pu.zone_id
+
+LEFT JOIN {{ ref('dim_zone') }} doz
+    ON trip.do_location_id
+       = do.zone_id
+
+LEFT JOIN {{ ref('dim_payment') }} p
+    ON trip.payment_type
+       = p.payment_type
+
+WHERE trip.is_valid_trip_time = TRUE

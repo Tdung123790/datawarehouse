@@ -1,7 +1,11 @@
 {{ config(materialized='table') }}
 
 SELECT
-    location_id AS zone_key,
+    ROW_NUMBER() OVER (
+        ORDER BY location_id
+    ) AS zone_sk,
+
+    location_id AS zone_id,
 
     borough,
     zone,

@@ -2,25 +2,36 @@
 
 SELECT
 
-    pu_location_id AS zone_key,
+    dz.zone_sk,
 
-    CAST(pickup_datetime AS DATE) AS date_key,
+    dd.date_sk,
 
-    EXTRACT(HOUR FROM pickup_datetime) AS hour_key,
+    dt.time_sk,
 
     COUNT(*) AS trip_count,
 
-    SUM(passenger_count) AS passenger_count,
+    SUM(trip.passenger_count) AS passenger_count,
 
-    AVG(trip_distance) AS avg_trip_distance,
+    AVG(trip.trip_distance) AS avg_trip_distance,
 
-    SUM(total_amount) AS total_revenue
+    SUM(trip.total_amount) AS total_revenue
 
-FROM {{ ref('stg_yellow_trips') }}
+FROM {{ ref('stg_yellow_trips') }} trip
 
-WHERE is_valid_for_demand_analysis = TRUE
+LEFT JOIN {{ ref('dim_zone') }} dz
+    ON trip.pu_location_id = dz.zone_id
+
+LEFT JOIN {{ ref('dim_date') }} dd
+    ON CAST(trip.pickup_datetime AS DATE)
+        = dd.date_key
+
+LEFT JOIN {{ ref('dim_time') }} dt
+    ON EXTRACT(HOUR FROM trip.pickup_datetime)
+        = dt.time_sk
+
+WHERE trip.is_valid_for_demand_analysis = TRUE
 
 GROUP BY
-    pu_location_id,
-    CAST(pickup_datetime AS DATE),
-    EXTRACT(HOUR FROM pickup_datetime)
+    dz.zone_sk,
+    dd.date_sk,
+    dt.time_sk
