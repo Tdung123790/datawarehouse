@@ -4,12 +4,37 @@ con = duckdb.connect("warehouse/nyc_taxi.duckdb")
 
 con.execute("""
 COPY (
-    SELECT *
-    FROM silver.stg_yellow_trips
-    WHERE dropoff_datetime < pickup_datetime
+
+SELECT
+    *,
+    concat_ws(
+        '; ',
+        CASE
+            WHEN dropoff_datetime < pickup_datetime
+            THEN 'INVALID_TRIP_TIME'
+        END,
+        CASE
+            WHEN vendor_id NOT IN (1,2,6,7)
+            THEN 'INVALID_VENDOR_ID'
+        END,
+        CASE
+            WHEN payment_type NOT IN (0,1,2,3,4,5,6)
+            THEN 'INVALID_PAYMENT_TYPE'
+        END
+    ) AS dq_issue
+
+FROM silver.stg_yellow_trips
+
+WHERE
+    dropoff_datetime < pickup_datetime
+    OR vendor_id NOT IN (1,2,6,7)
+    OR payment_type NOT IN (0,1,2,3,4,5,6)
+
 )
-TO 'invalid_trip_time.csv'
-WITH (HEADER TRUE)
+TO 'invalid_records.csv'
+WITH (
+    HEADER TRUE
+)
 """)
 
-print("Done")
+print("Export completed: invalid_records.csv")
