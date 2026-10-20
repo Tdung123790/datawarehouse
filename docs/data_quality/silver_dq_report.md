@@ -18,33 +18,47 @@ NYC Yellow Taxi
 ### DQ-01 Invalid Trip Time
 
 Rule:
+
 dropoff_datetime > pickup_datetime
 
 Affected rows:
-2245
+
+917,987
 
 Action:
-Excluded from downstream demand/revenue marts.
+
+Retained in Silver layer with quality flags.
+
+Excluded from downstream Gold marts through:
+
+- is_valid_trip_time
+- is_valid_for_demand_analysis
+- is_valid_for_revenue_analysis
 
 Evidence:
-invalid_trip_time.csv
+
+invalid_records.csv (generated locally via check_invalid.py)
 
 ## UNDER INVESTIGATION
 
 ### DQ-02 Negative Fare Amount
 
 Affected rows:
-3005984
+
+3,005,984
 
 Status:
+
 Retained and flagged.
 
 ### DQ-03 Negative Total Amount
 
 Affected rows:
-1135556
+
+1,135,556
 
 Status:
+
 Retained and flagged.
 
 ## DEFERRED
@@ -52,4 +66,20 @@ Retained and flagged.
 ### DQ-04 Duplicate Validation
 
 Reason:
+
 No trusted trip business key available.
+
+Current candidate business key:
+
+(vendor_id,
+pickup_datetime,
+dropoff_datetime,
+pu_location_id,
+do_location_id,
+fare_amount,
+total_amount,
+passenger_count)
+
+Decision:
+
+Duplicate validation deferred pending business-key confirmation.
