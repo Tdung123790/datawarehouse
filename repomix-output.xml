@@ -1,0 +1,719 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+dagster_pipeline/
+  assets/
+    bronze_assets.py
+    silver_assets.py
+  utils/
+    ingestion.py
+  __init__.py
+  definitions.py
+data/
+  raw/
+    taxi/
+      yellow_tripdata_2025-01.parquet
+      yellow_tripdata_2025-02.parquet
+      yellow_tripdata_2025-03.parquet
+      yellow_tripdata_2025-04.parquet
+      yellow_tripdata_2025-06.parquet
+      yellow_tripdata_2025-07.parquet
+      yellow_tripdata_2025-08.parquet
+      yellow_tripdata_2025-09.parquet
+      yellow_tripdata_2025-10.parquet
+      yellow_tripdata_2025-11.parquet
+      yellow_tripdata_2025-12.parquet
+      yellow_tripdata_2026-01.parquet
+      yellow_tripdata_2026-02.parquet
+      yellow_tripdata_2026-03.parquet
+      yellow_tripdata_2026-04.parquet
+      yellow_tripdata_2026-05.parquet
+      yellow_tripdata_2026-06.parquet
+      yellow_tripdata_2026-07.parquet
+      yellow_tripdata_2026-08.parquet
+    weather/
+      open-meteo-40.74N74.04W32m.xlsx
+    zones/
+      taxi_zone_lookup.csv
+      taxi_zones.zip
+.gitignore
+requirements.txt
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="dagster_pipeline/assets/silver_assets.py">
+
+</file>
+
+<file path="dagster_pipeline/__init__.py">
+from .definitions import defs
+</file>
+
+<file path="data/raw/zones/taxi_zone_lookup.csv">
+"LocationID","Borough","Zone","service_zone"
+1,"EWR","Newark Airport","EWR"
+2,"Queens","Jamaica Bay","Boro Zone"
+3,"Bronx","Allerton/Pelham Gardens","Boro Zone"
+4,"Manhattan","Alphabet City","Yellow Zone"
+5,"Staten Island","Arden Heights","Boro Zone"
+6,"Staten Island","Arrochar/Fort Wadsworth","Boro Zone"
+7,"Queens","Astoria","Boro Zone"
+8,"Queens","Astoria Park","Boro Zone"
+9,"Queens","Auburndale","Boro Zone"
+10,"Queens","Baisley Park","Boro Zone"
+11,"Brooklyn","Bath Beach","Boro Zone"
+12,"Manhattan","Battery Park","Yellow Zone"
+13,"Manhattan","Battery Park City","Yellow Zone"
+14,"Brooklyn","Bay Ridge","Boro Zone"
+15,"Queens","Bay Terrace/Fort Totten","Boro Zone"
+16,"Queens","Bayside","Boro Zone"
+17,"Brooklyn","Bedford","Boro Zone"
+18,"Bronx","Bedford Park","Boro Zone"
+19,"Queens","Bellerose","Boro Zone"
+20,"Bronx","Belmont","Boro Zone"
+21,"Brooklyn","Bensonhurst East","Boro Zone"
+22,"Brooklyn","Bensonhurst West","Boro Zone"
+23,"Staten Island","Bloomfield/Emerson Hill","Boro Zone"
+24,"Manhattan","Bloomingdale","Yellow Zone"
+25,"Brooklyn","Boerum Hill","Boro Zone"
+26,"Brooklyn","Borough Park","Boro Zone"
+27,"Queens","Breezy Point/Fort Tilden/Riis Beach","Boro Zone"
+28,"Queens","Briarwood/Jamaica Hills","Boro Zone"
+29,"Brooklyn","Brighton Beach","Boro Zone"
+30,"Queens","Broad Channel","Boro Zone"
+31,"Bronx","Bronx Park","Boro Zone"
+32,"Bronx","Bronxdale","Boro Zone"
+33,"Brooklyn","Brooklyn Heights","Boro Zone"
+34,"Brooklyn","Brooklyn Navy Yard","Boro Zone"
+35,"Brooklyn","Brownsville","Boro Zone"
+36,"Brooklyn","Bushwick North","Boro Zone"
+37,"Brooklyn","Bushwick South","Boro Zone"
+38,"Queens","Cambria Heights","Boro Zone"
+39,"Brooklyn","Canarsie","Boro Zone"
+40,"Brooklyn","Carroll Gardens","Boro Zone"
+41,"Manhattan","Central Harlem","Boro Zone"
+42,"Manhattan","Central Harlem North","Boro Zone"
+43,"Manhattan","Central Park","Yellow Zone"
+44,"Staten Island","Charleston/Tottenville","Boro Zone"
+45,"Manhattan","Chinatown","Yellow Zone"
+46,"Bronx","City Island","Boro Zone"
+47,"Bronx","Claremont/Bathgate","Boro Zone"
+48,"Manhattan","Clinton East","Yellow Zone"
+49,"Brooklyn","Clinton Hill","Boro Zone"
+50,"Manhattan","Clinton West","Yellow Zone"
+51,"Bronx","Co-Op City","Boro Zone"
+52,"Brooklyn","Cobble Hill","Boro Zone"
+53,"Queens","College Point","Boro Zone"
+54,"Brooklyn","Columbia Street","Boro Zone"
+55,"Brooklyn","Coney Island","Boro Zone"
+56,"Queens","Corona","Boro Zone"
+57,"Queens","Corona","Boro Zone"
+58,"Bronx","Country Club","Boro Zone"
+59,"Bronx","Crotona Park","Boro Zone"
+60,"Bronx","Crotona Park East","Boro Zone"
+61,"Brooklyn","Crown Heights North","Boro Zone"
+62,"Brooklyn","Crown Heights South","Boro Zone"
+63,"Brooklyn","Cypress Hills","Boro Zone"
+64,"Queens","Douglaston","Boro Zone"
+65,"Brooklyn","Downtown Brooklyn/MetroTech","Boro Zone"
+66,"Brooklyn","DUMBO/Vinegar Hill","Boro Zone"
+67,"Brooklyn","Dyker Heights","Boro Zone"
+68,"Manhattan","East Chelsea","Yellow Zone"
+69,"Bronx","East Concourse/Concourse Village","Boro Zone"
+70,"Queens","East Elmhurst","Boro Zone"
+71,"Brooklyn","East Flatbush/Farragut","Boro Zone"
+72,"Brooklyn","East Flatbush/Remsen Village","Boro Zone"
+73,"Queens","East Flushing","Boro Zone"
+74,"Manhattan","East Harlem North","Boro Zone"
+75,"Manhattan","East Harlem South","Boro Zone"
+76,"Brooklyn","East New York","Boro Zone"
+77,"Brooklyn","East New York/Pennsylvania Avenue","Boro Zone"
+78,"Bronx","East Tremont","Boro Zone"
+79,"Manhattan","East Village","Yellow Zone"
+80,"Brooklyn","East Williamsburg","Boro Zone"
+81,"Bronx","Eastchester","Boro Zone"
+82,"Queens","Elmhurst","Boro Zone"
+83,"Queens","Elmhurst/Maspeth","Boro Zone"
+84,"Staten Island","Eltingville/Annadale/Prince's Bay","Boro Zone"
+85,"Brooklyn","Erasmus","Boro Zone"
+86,"Queens","Far Rockaway","Boro Zone"
+87,"Manhattan","Financial District North","Yellow Zone"
+88,"Manhattan","Financial District South","Yellow Zone"
+89,"Brooklyn","Flatbush/Ditmas Park","Boro Zone"
+90,"Manhattan","Flatiron","Yellow Zone"
+91,"Brooklyn","Flatlands","Boro Zone"
+92,"Queens","Flushing","Boro Zone"
+93,"Queens","Flushing Meadows-Corona Park","Boro Zone"
+94,"Bronx","Fordham South","Boro Zone"
+95,"Queens","Forest Hills","Boro Zone"
+96,"Queens","Forest Park/Highland Park","Boro Zone"
+97,"Brooklyn","Fort Greene","Boro Zone"
+98,"Queens","Fresh Meadows","Boro Zone"
+99,"Staten Island","Freshkills Park","Boro Zone"
+100,"Manhattan","Garment District","Yellow Zone"
+101,"Queens","Glen Oaks","Boro Zone"
+102,"Queens","Glendale","Boro Zone"
+103,"Manhattan","Governor's Island/Ellis Island/Liberty Island","Yellow Zone"
+104,"Manhattan","Governor's Island/Ellis Island/Liberty Island","Yellow Zone"
+105,"Manhattan","Governor's Island/Ellis Island/Liberty Island","Yellow Zone"
+106,"Brooklyn","Gowanus","Boro Zone"
+107,"Manhattan","Gramercy","Yellow Zone"
+108,"Brooklyn","Gravesend","Boro Zone"
+109,"Staten Island","Great Kills","Boro Zone"
+110,"Staten Island","Great Kills Park","Boro Zone"
+111,"Brooklyn","Green-Wood Cemetery","Boro Zone"
+112,"Brooklyn","Greenpoint","Boro Zone"
+113,"Manhattan","Greenwich Village North","Yellow Zone"
+114,"Manhattan","Greenwich Village South","Yellow Zone"
+115,"Staten Island","Grymes Hill/Clifton","Boro Zone"
+116,"Manhattan","Hamilton Heights","Boro Zone"
+117,"Queens","Hammels/Arverne","Boro Zone"
+118,"Staten Island","Heartland Village/Todt Hill","Boro Zone"
+119,"Bronx","Highbridge","Boro Zone"
+120,"Manhattan","Highbridge Park","Boro Zone"
+121,"Queens","Hillcrest/Pomonok","Boro Zone"
+122,"Queens","Hollis","Boro Zone"
+123,"Brooklyn","Homecrest","Boro Zone"
+124,"Queens","Howard Beach","Boro Zone"
+125,"Manhattan","Hudson Sq","Yellow Zone"
+126,"Bronx","Hunts Point","Boro Zone"
+127,"Manhattan","Inwood","Boro Zone"
+128,"Manhattan","Inwood Hill Park","Boro Zone"
+129,"Queens","Jackson Heights","Boro Zone"
+130,"Queens","Jamaica","Boro Zone"
+131,"Queens","Jamaica Estates","Boro Zone"
+132,"Queens","JFK Airport","Airports"
+133,"Brooklyn","Kensington","Boro Zone"
+134,"Queens","Kew Gardens","Boro Zone"
+135,"Queens","Kew Gardens Hills","Boro Zone"
+136,"Bronx","Kingsbridge Heights","Boro Zone"
+137,"Manhattan","Kips Bay","Yellow Zone"
+138,"Queens","LaGuardia Airport","Airports"
+139,"Queens","Laurelton","Boro Zone"
+140,"Manhattan","Lenox Hill East","Yellow Zone"
+141,"Manhattan","Lenox Hill West","Yellow Zone"
+142,"Manhattan","Lincoln Square East","Yellow Zone"
+143,"Manhattan","Lincoln Square West","Yellow Zone"
+144,"Manhattan","Little Italy/NoLiTa","Yellow Zone"
+145,"Queens","Long Island City/Hunters Point","Boro Zone"
+146,"Queens","Long Island City/Queens Plaza","Boro Zone"
+147,"Bronx","Longwood","Boro Zone"
+148,"Manhattan","Lower East Side","Yellow Zone"
+149,"Brooklyn","Madison","Boro Zone"
+150,"Brooklyn","Manhattan Beach","Boro Zone"
+151,"Manhattan","Manhattan Valley","Yellow Zone"
+152,"Manhattan","Manhattanville","Boro Zone"
+153,"Manhattan","Marble Hill","Boro Zone"
+154,"Brooklyn","Marine Park/Floyd Bennett Field","Boro Zone"
+155,"Brooklyn","Marine Park/Mill Basin","Boro Zone"
+156,"Staten Island","Mariners Harbor","Boro Zone"
+157,"Queens","Maspeth","Boro Zone"
+158,"Manhattan","Meatpacking/West Village West","Yellow Zone"
+159,"Bronx","Melrose South","Boro Zone"
+160,"Queens","Middle Village","Boro Zone"
+161,"Manhattan","Midtown Center","Yellow Zone"
+162,"Manhattan","Midtown East","Yellow Zone"
+163,"Manhattan","Midtown North","Yellow Zone"
+164,"Manhattan","Midtown South","Yellow Zone"
+165,"Brooklyn","Midwood","Boro Zone"
+166,"Manhattan","Morningside Heights","Boro Zone"
+167,"Bronx","Morrisania/Melrose","Boro Zone"
+168,"Bronx","Mott Haven/Port Morris","Boro Zone"
+169,"Bronx","Mount Hope","Boro Zone"
+170,"Manhattan","Murray Hill","Yellow Zone"
+171,"Queens","Murray Hill-Queens","Boro Zone"
+172,"Staten Island","New Dorp/Midland Beach","Boro Zone"
+173,"Queens","North Corona","Boro Zone"
+174,"Bronx","Norwood","Boro Zone"
+175,"Queens","Oakland Gardens","Boro Zone"
+176,"Staten Island","Oakwood","Boro Zone"
+177,"Brooklyn","Ocean Hill","Boro Zone"
+178,"Brooklyn","Ocean Parkway South","Boro Zone"
+179,"Queens","Old Astoria","Boro Zone"
+180,"Queens","Ozone Park","Boro Zone"
+181,"Brooklyn","Park Slope","Boro Zone"
+182,"Bronx","Parkchester","Boro Zone"
+183,"Bronx","Pelham Bay","Boro Zone"
+184,"Bronx","Pelham Bay Park","Boro Zone"
+185,"Bronx","Pelham Parkway","Boro Zone"
+186,"Manhattan","Penn Station/Madison Sq West","Yellow Zone"
+187,"Staten Island","Port Richmond","Boro Zone"
+188,"Brooklyn","Prospect-Lefferts Gardens","Boro Zone"
+189,"Brooklyn","Prospect Heights","Boro Zone"
+190,"Brooklyn","Prospect Park","Boro Zone"
+191,"Queens","Queens Village","Boro Zone"
+192,"Queens","Queensboro Hill","Boro Zone"
+193,"Queens","Queensbridge/Ravenswood","Boro Zone"
+194,"Manhattan","Randalls Island","Yellow Zone"
+195,"Brooklyn","Red Hook","Boro Zone"
+196,"Queens","Rego Park","Boro Zone"
+197,"Queens","Richmond Hill","Boro Zone"
+198,"Queens","Ridgewood","Boro Zone"
+199,"Bronx","Rikers Island","Boro Zone"
+200,"Bronx","Riverdale/North Riverdale/Fieldston","Boro Zone"
+201,"Queens","Rockaway Park","Boro Zone"
+202,"Manhattan","Roosevelt Island","Boro Zone"
+203,"Queens","Rosedale","Boro Zone"
+204,"Staten Island","Rossville/Woodrow","Boro Zone"
+205,"Queens","Saint Albans","Boro Zone"
+206,"Staten Island","Saint George/New Brighton","Boro Zone"
+207,"Queens","Saint Michaels Cemetery/Woodside","Boro Zone"
+208,"Bronx","Schuylerville/Edgewater Park","Boro Zone"
+209,"Manhattan","Seaport","Yellow Zone"
+210,"Brooklyn","Sheepshead Bay","Boro Zone"
+211,"Manhattan","SoHo","Yellow Zone"
+212,"Bronx","Soundview/Bruckner","Boro Zone"
+213,"Bronx","Soundview/Castle Hill","Boro Zone"
+214,"Staten Island","South Beach/Dongan Hills","Boro Zone"
+215,"Queens","South Jamaica","Boro Zone"
+216,"Queens","South Ozone Park","Boro Zone"
+217,"Brooklyn","South Williamsburg","Boro Zone"
+218,"Queens","Springfield Gardens North","Boro Zone"
+219,"Queens","Springfield Gardens South","Boro Zone"
+220,"Bronx","Spuyten Duyvil/Kingsbridge","Boro Zone"
+221,"Staten Island","Stapleton","Boro Zone"
+222,"Brooklyn","Starrett City","Boro Zone"
+223,"Queens","Steinway","Boro Zone"
+224,"Manhattan","Stuy Town/Peter Cooper Village","Yellow Zone"
+225,"Brooklyn","Stuyvesant Heights","Boro Zone"
+226,"Queens","Sunnyside","Boro Zone"
+227,"Brooklyn","Sunset Park East","Boro Zone"
+228,"Brooklyn","Sunset Park West","Boro Zone"
+229,"Manhattan","Sutton Place/Turtle Bay North","Yellow Zone"
+230,"Manhattan","Times Sq/Theatre District","Yellow Zone"
+231,"Manhattan","TriBeCa/Civic Center","Yellow Zone"
+232,"Manhattan","Two Bridges/Seward Park","Yellow Zone"
+233,"Manhattan","UN/Turtle Bay South","Yellow Zone"
+234,"Manhattan","Union Sq","Yellow Zone"
+235,"Bronx","University Heights/Morris Heights","Boro Zone"
+236,"Manhattan","Upper East Side North","Yellow Zone"
+237,"Manhattan","Upper East Side South","Yellow Zone"
+238,"Manhattan","Upper West Side North","Yellow Zone"
+239,"Manhattan","Upper West Side South","Yellow Zone"
+240,"Bronx","Van Cortlandt Park","Boro Zone"
+241,"Bronx","Van Cortlandt Village","Boro Zone"
+242,"Bronx","Van Nest/Morris Park","Boro Zone"
+243,"Manhattan","Washington Heights North","Boro Zone"
+244,"Manhattan","Washington Heights South","Boro Zone"
+245,"Staten Island","West Brighton","Boro Zone"
+246,"Manhattan","West Chelsea/Hudson Yards","Yellow Zone"
+247,"Bronx","West Concourse","Boro Zone"
+248,"Bronx","West Farms/Bronx River","Boro Zone"
+249,"Manhattan","West Village","Yellow Zone"
+250,"Bronx","Westchester Village/Unionport","Boro Zone"
+251,"Staten Island","Westerleigh","Boro Zone"
+252,"Queens","Whitestone","Boro Zone"
+253,"Queens","Willets Point","Boro Zone"
+254,"Bronx","Williamsbridge/Olinville","Boro Zone"
+255,"Brooklyn","Williamsburg (North Side)","Boro Zone"
+256,"Brooklyn","Williamsburg (South Side)","Boro Zone"
+257,"Brooklyn","Windsor Terrace","Boro Zone"
+258,"Queens","Woodhaven","Boro Zone"
+259,"Bronx","Woodlawn/Wakefield","Boro Zone"
+260,"Queens","Woodside","Boro Zone"
+261,"Manhattan","World Trade Center","Yellow Zone"
+262,"Manhattan","Yorkville East","Yellow Zone"
+263,"Manhattan","Yorkville West","Yellow Zone"
+264,"Unknown","N/A","N/A"
+265,"N/A","Outside of NYC","N/A"
+</file>
+
+<file path=".gitignore">
+# 
+# 1. BẢO MẬT & BIẾN MÔI TRƯỜNG 
+# 
+.env
+.env.*
+*.env
+!*.env.example
+
+# 
+# 2. DỮ LIỆU CỤC BỘ (ZERO-COPY / RAW / INTERMEDIATE DATA)
+# Bỏ qua toàn bộ dữ liệu Parquet, JSON dung lượng lớn và file hash
+
+data/raw/manifest.json
+
+# Ngoại lệ: Giữ lại file .gitkeep để GitHub duy trì cấu trúc thư mục rỗng
+!data/**/.gitkeep
+
+# 
+# 3. DAGSTER ARTIFACTS & STORAGE CỦA LOCAL ENGINE
+# 
+.dagster/
+dagster_home/
+.tmp_dagster_home_*
+storage/
+history/
+
+# 
+# 4. CƠ SỞ DỮ LIỆU CỤC BỘ DUCKDB / SQLITE
+# 
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite3
+
+# 
+# 5. DBT (DATA BUILD TOOL - NẾU CÓ DÙNG CHUNG REPO)
+# 
+dbt_packages/
+target/
+dbt_modules/
+logs/
+
+# 
+# 6. PYTHON ARTIFACTS & MÔI TRƯỜNG ẢO
+# 
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# 
+# 7. OS & IDE SETTINGS
+# 
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+data/raw/manifest.json
+test_motherduck.py
+.env
+.env
+</file>
+
+<file path="dagster_pipeline/assets/bronze_assets.py">
+import json
+from datetime import datetime
+from pathlib import Path
+from dagster import (
+    asset, 
+    MonthlyPartitionsDefinition, 
+    AssetExecutionContext, 
+    MetadataValue, 
+    Output
+)
+
+# Import module ingestion từ thư mục utils theo cấu trúc dự án
+from dagster_pipeline.utils.ingestion import download_tlc_data
+
+# Định nghĩa vách ngăn (Partition) theo tháng như đã phân tích cho đồ án
+taxi_partitions = MonthlyPartitionsDefinition(
+    start_date="2025-01-01", 
+    end_date="2026-09-01"
+)
+
+MANIFEST_FILE = Path("data/raw/manifest.json")
+
+@asset(
+    partitions_def=taxi_partitions, 
+    group_name="bronze",
+    description="Tải dữ liệu Yellow Taxi định dạng Parquet theo tháng từ máy chủ TLC. Lưu trữ Zero-Copy tại bộ nhớ cục bộ."
+)
+def bronze_yellow_trips(context: AssetExecutionContext) -> Output[str]:
+    """
+    Asset điều phối quá trình Ingestion dữ liệu Yellow Taxi.
+    Sử dụng Monthly Partition để cô lập tài nguyên tải theo từng tháng.
+    """
+    # 1. Trích xuất thời gian từ partition key hiện hành (Ví dụ: "2025-01-01")
+    partition_date_str = context.partition_key
+    target_date = datetime.strptime(partition_date_str, "%Y-%m-%d")
+    year = target_date.year
+    month = target_date.month
+    
+    context.log.info(f"Kích hoạt tải Partition: {year}-{month:02d}")
+    
+    # 2. Gọi hàm tải dữ liệu (hàm này đã xử lý ghi đè tệp vật lý để đảm bảo idempotent)
+    saved_file_path = download_tlc_data(year, month)
+    
+    # 3. Exception Handling: Ngắt lỗi chủ động nếu quá trình tải thất bại
+    if not saved_file_path:
+        raise RuntimeError(
+            f"Ingestion thất bại cho partition {partition_date_str}. "
+            "Asset sẽ báo đỏ. Bạn có thể Replay lại từ Dagster UI sau khi mạng ổn định."
+        )
+        
+    # 4. Trích xuất Audit Metadata từ manifest.json để hiển thị trên Dagster UI
+    file_name = Path(saved_file_path).name
+    metadata_output = {
+        "partition_key": MetadataValue.text(partition_date_str),
+        "file_path": MetadataValue.path(saved_file_path)
+    }
+    
+    if MANIFEST_FILE.exists():
+        try:
+            with open(MANIFEST_FILE, "r", encoding="utf-8") as f:
+                manifest_data = json.load(f)
+                
+            if file_name in manifest_data:
+                file_info = manifest_data[file_name]
+                metadata_output.update({
+                    "size_mb": MetadataValue.float(file_info.get("size_bytes", 0) / (1024 * 1024)),
+                    "md5_hash": MetadataValue.text(file_info.get("md5_hash", "N/A")),
+                    "source": MetadataValue.text(file_info.get("source_type", "tlc_yellow_taxi")),
+                    "download_timestamp": MetadataValue.text(file_info.get("downloaded_at", ""))
+                })
+        except json.JSONDecodeError:
+            context.log.warning("Không thể đọc định dạng manifest.json, bỏ qua Audit Metadata.")
+            
+    # 5. Trả kết quả kèm Metadata lên Dagster UI
+    return Output(
+        value=saved_file_path, 
+        metadata=metadata_output
+    )
+</file>
+
+<file path="dagster_pipeline/utils/ingestion.py">
+import os
+import json
+import hashlib
+import logging
+import requests
+from typing import Optional, Dict, Any
+from pathlib import Path
+from datetime import datetime
+
+# Cấu hình logging theo chuẩn output pipeline
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+logger = logging.getLogger(__name__)
+
+# Cấu hình đường dẫn thư mục lưu trữ Zero-Copy (Local)
+RAW_DIR = Path("data/raw")
+MANIFEST_FILE = RAW_DIR / "manifest.json"
+
+def _ensure_dir(path: Path) -> None:
+    """Hàm bổ trợ: Đảm bảo thư mục cha của file tồn tại trước khi I/O."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+def _update_manifest(file_path: Path, source_type: str) -> None:
+    """
+    Tính toán tính toàn vẹn (MD5 Hash, Byte size) và cập nhật manifest.json.
+    Cơ chế Idempotent: Ghi đè key nếu file đã từng được tải xuống trước đó.
+    """
+    _ensure_dir(MANIFEST_FILE)
+    
+    # Tính kích thước vật lý
+    file_size = file_path.stat().st_size
+    
+    # Tính MD5 Hash theo luồng chunk để tiết kiệm RAM
+    md5_hash = hashlib.md5()
+    with open(file_path, "rb") as f:
+        for chunk in iter(lambda: f.read(8192), b""):
+            md5_hash.update(chunk)
+            
+    # Load manifest hiện tại (nếu có) để không làm mất lịch sử cũ
+    manifest_data = {}
+    if MANIFEST_FILE.exists():
+        try:
+            with open(MANIFEST_FILE, "r", encoding="utf-8") as f:
+                manifest_data = json.load(f)
+        except json.JSONDecodeError:
+            logger.warning("Manifest hiện tại bị hỏng định dạng, khởi tạo lại từ đầu.")
+            
+    # Cập nhật audit log cho file vừa tải
+    manifest_data[file_path.name] = {
+        "source_type": source_type,
+        "path": str(file_path.as_posix()),
+        "size_bytes": file_size,
+        "md5_hash": md5_hash.hexdigest(),
+        "downloaded_at": datetime.now().isoformat()
+    }
+    
+    # Ghi vật lý xuống đĩa
+    with open(MANIFEST_FILE, "w", encoding="utf-8") as f:
+        json.dump(manifest_data, f, indent=4)
+        
+    logger.info(f"[Manifest Audit] Ghi nhận: {file_path.name} | Size: {file_size} bytes | MD5: {md5_hash.hexdigest()}")
+
+def download_tlc_data(year: int, month: int) -> Optional[str]:
+    """
+    Ingestion: Tải dữ liệu Yellow Taxi định dạng Parquet.
+    Sử dụng chunk stream để không tải toàn bộ file vào RAM 8GB.
+    """
+    month_str = f"{month:02d}"
+    file_name = f"yellow_tripdata_{year}-{month_str}.parquet"
+    url = f"https://d37ci6vzurychx.cloudfront.net/trip-data/{file_name}"
+    
+    save_path = RAW_DIR / "taxi" / file_name
+    _ensure_dir(save_path)
+    
+    logger.info(f"[TLC] Bắt đầu streaming dữ liệu: {year}-{month_str} từ {url}")
+    
+    try:
+        # stream=True chặn việc nạp trước (preload) dữ liệu file lớn vào RAM
+        response = requests.get(url, stream=True, timeout=30)
+        response.raise_for_status() 
+        
+        with open(save_path, "wb") as f:
+            for chunk in response.iter_content(chunk_size=8192):
+                if chunk:
+                    f.write(chunk)
+                    
+        logger.info(f"[TLC] Tải hoàn tất: {save_path}")
+        _update_manifest(save_path, source_type="tlc_yellow_taxi")
+        return str(save_path)
+        
+    except requests.exceptions.Timeout:
+        logger.error(f"[TLC] Mất kết nối (Timeout) khi tải tháng {month_str}/{year}.")
+    except requests.exceptions.HTTPError as http_err:
+        logger.error(f"[TLC] Lỗi HTTP {http_err.response.status_code}: Không tìm thấy dữ liệu tháng {month_str}/{year}.")
+    except requests.exceptions.RequestException as req_err:
+        logger.error(f"[TLC] Lỗi mạng nội bộ: {req_err}")
+    except Exception as e:
+        logger.error(f"[TLC] Biến cố ngoại lệ hệ thống: {e}")
+        
+    # Cơ chế dọn dẹp (Rollback): Xóa file rác nếu quá trình ghi bị ngắt quãng do lỗi mạng
+    if save_path.exists():
+        save_path.unlink()
+        
+    return None
+
+def download_weather_data(start_date: str, end_date: str) -> Optional[str]:
+    """
+    Ingestion: Gọi REST API Open-Meteo Historical cho tọa độ NYC.
+    """
+    file_name = f"nyc_weather_{start_date}_to_{end_date}.json"
+    save_path = RAW_DIR / "weather" / file_name
+    _ensure_dir(save_path)
+    
+    # Tọa độ khu vực New York City (CBD)
+    url = "https://archive-api.open-meteo.com/v1/archive"
+    params = {
+        "latitude": 40.7128,
+        "longitude": -74.0060,
+        "start_date": start_date,
+        "end_date": end_date,
+        "hourly": "temperature_2m,precipitation,wind_speed_10m,weather_code",
+        "timezone": "America/New_York"
+    }
+    
+    logger.info(f"[Weather] Gọi API Open-Meteo chu kỳ: {start_date} tới {end_date}")
+    
+    try:
+        response = requests.get(url, params=params, timeout=15)
+        response.raise_for_status()
+        
+        # Dữ liệu API thời tiết trả về dạng JSON gọn nhẹ, nạp trực tiếp qua bộ nhớ
+        weather_data = response.json()
+        
+        with open(save_path, "w", encoding="utf-8") as f:
+            json.dump(weather_data, f, indent=4)
+            
+        logger.info(f"[Weather] Lưu cấu trúc JSON hoàn tất: {save_path}")
+        _update_manifest(save_path, source_type="open_meteo_hourly")
+        return str(save_path)
+        
+    except requests.exceptions.Timeout:
+        logger.error(f"[Weather] Hệ thống Open-Meteo phản hồi chậm (Timeout) giai đoạn {start_date} - {end_date}.")
+    except requests.exceptions.HTTPError as http_err:
+        logger.error(f"[Weather] Lỗi HTTP {http_err.response.status_code} từ máy chủ Open-Meteo.")
+    except requests.exceptions.RequestException as req_err:
+        logger.error(f"[Weather] Mạng gặp sự cố khi tải API: {req_err}")
+        
+    if save_path.exists():
+        save_path.unlink()
+        
+    return None
+</file>
+
+<file path="dagster_pipeline/definitions.py">
+import os
+from dotenv import load_dotenv
+from dagster import Definitions, load_assets_from_modules
+from dagster_duckdb import DuckDBResource
+from dagster_pipeline.assets import bronze_assets
+
+# 1. Đọc biến môi trường từ file .env vào os.environ
+load_dotenv()
+
+# 2. Load các asset tải file Parquet
+all_bronze_assets = load_assets_from_modules([bronze_assets])
+
+# 3. Lấy token trực tiếp từ biến môi trường để cấu hình kết nối
+motherduck_token = os.getenv("MOTHERDUCK_TOKEN", "")
+
+motherduck_resource = DuckDBResource(
+    database=f"md:?motherduck_token={motherduck_token}"
+)
+
+# 4. Đóng gói Definitions cho Dagster
+defs = Definitions(
+    assets=all_bronze_assets,
+    resources={
+        "duckdb": motherduck_resource,
+    }
+)
+</file>
+
+<file path="requirements.txt">
+dagster>=1.8.0
+dagster-webserver>=1.8.0
+
+pandas>=2.2.0
+pyarrow>=15.0.0
+fastparquet>=2024.2.0
+
+duckdb>=1.0.0
+dagster-duckdb>=0.24.0
+
+requests>=2.31.0
+python-dotenv>=1.0.1
+</file>
+
+</files>

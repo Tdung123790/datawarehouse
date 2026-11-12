@@ -1,1 +1,233 @@
-{}
+{
+    "yellow_tripdata_2025-01.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-01.parquet",
+        "size_bytes": 59158238,
+        "md5_hash": "c403f3bc3a64a1405e1a39817bc7e414",
+        "downloaded_at": "2026-10-21T03:27:03.356845+07:00",
+        "duration_s": 3.33,
+        "throughput_mb_s": 16.94,
+        "expected_size_bytes": 59158238,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-02.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-02.parquet",
+        "size_bytes": 60343086,
+        "md5_hash": "0f61bd9b136ad698c6d9094db2fa75e0",
+        "downloaded_at": "2026-10-21T03:27:10.565355+07:00",
+        "duration_s": 6.04,
+        "throughput_mb_s": 9.53,
+        "expected_size_bytes": 60343086,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-04.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-04.parquet",
+        "size_bytes": 67352824,
+        "md5_hash": "24dc0e49aeb62eeea30df75e36b8f123",
+        "downloaded_at": "2026-10-21T03:27:15.930146+07:00",
+        "duration_s": 5.03,
+        "throughput_mb_s": 12.77,
+        "expected_size_bytes": 67352824,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-03.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-03.parquet",
+        "size_bytes": 69964745,
+        "md5_hash": "70f84a035ad186f8d9d50c26015b0d48",
+        "downloaded_at": "2026-10-21T03:27:18.467836+07:00",
+        "duration_s": 10.84,
+        "throughput_mb_s": 6.16,
+        "expected_size_bytes": 69964745,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-05.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-05.parquet",
+        "size_bytes": 77837865,
+        "md5_hash": "052bd8ab19be321f74a8d84580fb9d52",
+        "downloaded_at": "2026-10-21T03:27:22.328911+07:00",
+        "duration_s": 7.82,
+        "throughput_mb_s": 9.49,
+        "expected_size_bytes": 77837865,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-06.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-06.parquet",
+        "size_bytes": 73542954,
+        "md5_hash": "57f71ffad99226b8bae21b5bbfd0e575",
+        "downloaded_at": "2026-10-21T03:27:26.554943+07:00",
+        "duration_s": 7.36,
+        "throughput_mb_s": 9.53,
+        "expected_size_bytes": 73542954,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-07.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-07.parquet",
+        "size_bytes": 66943728,
+        "md5_hash": "1bffe604064716726e933bd68fcb5764",
+        "downloaded_at": "2026-10-21T03:27:29.377177+07:00",
+        "duration_s": 6.18,
+        "throughput_mb_s": 10.33,
+        "expected_size_bytes": 66943728,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-08.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-08.parquet",
+        "size_bytes": 62293743,
+        "md5_hash": "69cfd9554b5d88ea2256df4f94b8d8db",
+        "downloaded_at": "2026-10-21T03:27:31.940561+07:00",
+        "duration_s": 5.0,
+        "throughput_mb_s": 11.88,
+        "expected_size_bytes": 62293743,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-09.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-09.parquet",
+        "size_bytes": 72432945,
+        "md5_hash": "cf3584b84c419c587b144357e699a6bf",
+        "downloaded_at": "2026-10-21T03:27:37.753706+07:00",
+        "duration_s": 6.62,
+        "throughput_mb_s": 10.43,
+        "expected_size_bytes": 72432945,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-10.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-10.parquet",
+        "size_bytes": 75267589,
+        "md5_hash": "126cce85ebf708a8327ef99dc4e75505",
+        "downloaded_at": "2026-10-21T03:27:42.142500+07:00",
+        "duration_s": 7.31,
+        "throughput_mb_s": 9.82,
+        "expected_size_bytes": 75267589,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-12.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-12.parquet",
+        "size_bytes": 73701327,
+        "md5_hash": "62a213d26f02f39c54d96d479a23873b",
+        "downloaded_at": "2026-10-21T03:27:46.188534+07:00",
+        "duration_s": 4.6,
+        "throughput_mb_s": 15.28,
+        "expected_size_bytes": 73701327,
+        "size_verified": true
+    },
+    "yellow_tripdata_2026-01.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2026-01.parquet",
+        "size_bytes": 64165080,
+        "md5_hash": "eadd527e67c4b329c2cf871f5991cbbc",
+        "downloaded_at": "2026-10-21T03:27:49.926511+07:00",
+        "duration_s": 4.83,
+        "throughput_mb_s": 12.67,
+        "expected_size_bytes": 64165080,
+        "size_verified": true
+    },
+    "yellow_tripdata_2025-11.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2025-11.parquet",
+        "size_bytes": 71134255,
+        "md5_hash": "fbbc432d34dcb0c693b469bd146549ea",
+        "downloaded_at": "2026-10-21T03:27:51.042002+07:00",
+        "duration_s": 12.55,
+        "throughput_mb_s": 5.41,
+        "expected_size_bytes": 71134255,
+        "size_verified": true
+    },
+    "yellow_tripdata_2026-02.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2026-02.parquet",
+        "size_bytes": 58683353,
+        "md5_hash": "81d8f3a5c1d50509e65d3839c05bf952",
+        "downloaded_at": "2026-10-21T03:27:54.441932+07:00",
+        "duration_s": 6.3,
+        "throughput_mb_s": 8.88,
+        "expected_size_bytes": 58683353,
+        "size_verified": true
+    },
+    "yellow_tripdata_2026-03.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2026-03.parquet",
+        "size_bytes": 67891249,
+        "md5_hash": "499308add281d0c51e3fe4c41f4f0d13",
+        "downloaded_at": "2026-10-21T03:27:57.365172+07:00",
+        "duration_s": 5.14,
+        "throughput_mb_s": 12.6,
+        "expected_size_bytes": 67891249,
+        "size_verified": true
+    },
+    "yellow_tripdata_2026-04.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2026-04.parquet",
+        "size_bytes": 64818115,
+        "md5_hash": "124389b64dc4ad9cddf490d44cc7c2c9",
+        "downloaded_at": "2026-10-21T03:27:59.614118+07:00",
+        "duration_s": 3.57,
+        "throughput_mb_s": 17.32,
+        "expected_size_bytes": 64818115,
+        "size_verified": true
+    },
+    "yellow_tripdata_2026-05.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2026-05.parquet",
+        "size_bytes": 69699174,
+        "md5_hash": "b7d3b6c3837619b5719fd601cb9a7f52",
+        "downloaded_at": "2026-10-21T03:28:07.106496+07:00",
+        "duration_s": 6.85,
+        "throughput_mb_s": 9.7,
+        "expected_size_bytes": 69699174,
+        "size_verified": true
+    },
+    "yellow_tripdata_2026-06.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2026-06.parquet",
+        "size_bytes": 65465637,
+        "md5_hash": "0e7f7b33112ab544ad2c39cfd7d13ef6",
+        "downloaded_at": "2026-10-21T03:28:11.024682+07:00",
+        "duration_s": 7.48,
+        "throughput_mb_s": 8.35,
+        "expected_size_bytes": 65465637,
+        "size_verified": true
+    },
+    "yellow_tripdata_2026-07.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2026-07.parquet",
+        "size_bytes": 61685033,
+        "md5_hash": "85fe7fd53edd6fd20bb938db1a2bab06",
+        "downloaded_at": "2026-10-21T03:28:13.013866+07:00",
+        "duration_s": 6.36,
+        "throughput_mb_s": 9.25,
+        "expected_size_bytes": 61685033,
+        "size_verified": true
+    },
+    "yellow_tripdata_2026-08.parquet": {
+        "source_type": "tlc_yellow_taxi",
+        "path": "data/raw/taxi/yellow_tripdata_2026-08.parquet",
+        "size_bytes": 59043961,
+        "md5_hash": "17d05a528ec961b95598bbada6bbbf19",
+        "downloaded_at": "2026-10-21T03:28:14.968419+07:00",
+        "duration_s": 4.72,
+        "throughput_mb_s": 11.93,
+        "expected_size_bytes": 59043961,
+        "size_verified": true
+    },
+    "nyc_weather_2025-01-01_to_2026-08-31.json": {
+        "source_type": "open_meteo_hourly",
+        "path": "data/raw/weather/nyc_weather_2025-01-01_to_2026-08-31.json",
+        "size_bytes": 1523469,
+        "md5_hash": "79c1d23295307ef41972754cec522411",
+        "downloaded_at": "2026-10-21T03:28:17.231460+07:00",
+        "duration_s": 3.21,
+        "throughput_mb_s": 0.45,
+        "row_count": 14592,
+        "null_value_count": 0
+    }
+}
