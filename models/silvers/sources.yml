@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: bronze_taxi
+    tables:
+      - name: yellow_tripdata
+        description: "Raw NYC yellow taxi trip data stored as local Parquet files."
+        meta:
+          external_location: "read_parquet('data/raw/taxi/yellow_tripdata_*.parquet', union_by_name=true)"
+
+  - name: bronze_zones
+    tables:
+      - name: taxi_zone_lookup
+        description: "Raw NYC taxi zone lookup data."
+        meta:
+          external_location: "read_csv_auto('data/raw/zones/taxi_zone_lookup.csv', header=true)"
+
+  - name: bronze_weather
+    tables:
+      - name: nyc_weather
+        config:
+          external_location: "read_csv_auto('data/raw/weather/nyc_weather_clean.csv', header=true)"
+          formatter: oldstyle

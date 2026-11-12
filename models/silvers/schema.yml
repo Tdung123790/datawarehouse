@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_yellow_trips
+    description: "Silver staging model for NYC Yellow Taxi trips"
+
+    columns:
+      - name: vendor_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 6, 7]
+
+      - name: payment_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6]
+
+      - name: pickup_datetime
+        data_tests:
+          - not_null
+
+      - name: dropoff_datetime
+        data_tests:
+          - not_null
+
+      - name: passenger_count
+        data_tests:
+          - not_null
+
+      - name: cbd_congestion_fee
+        data_tests:
+          - not_null
+
+      - name: pu_location_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_taxi_zones')
+                field: location_id
+
+      - name: do_location_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_taxi_zones')
+                field: location_id
+
+  - name: stg_taxi_zones
+    description: "Taxi zone lookup table"
+
+    columns:
+      - name: location_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: zone
+        data_tests:
+          - not_null
+
+  - name: stg_weather
+    description: "NYC weather staging model"
+
+    columns:
+      - name: weather_datetime
+        data_tests:
+          - not_null
